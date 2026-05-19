@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Places · No website export</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <header class="shell-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name">Lead Scout</span>
+          <span class="brand-tag">Google Places</span>
+        </div>
+      </div>
+      <p class="header-note">Businesses in your city with no website on Places</p>
+    </header>
+
+    <main class="shell">
+      <section class="card hero-card">
+        <h1 class="title">Export businesses without a website</h1>
+        <p class="subtitle">
+          Enter business type, state, and city. We load every Places page Google returns for that search, run Place Details on each listing, and export only those with no website URL—there is no limit on how many rows we include beyond what Google returns for the query.
+          Optional web enrichment (Serper + Firecrawl) runs on every exported row unless you set a cap in <code>.env</code>. Respect site terms and laws (e.g. CAN-SPAM, TCPA).
+        </p>
+
+        <form id="search-form" class="form" novalidate>
+          <div class="fields">
+            <label class="field">
+              <span class="label">Business type</span>
+              <input
+                type="text"
+                name="businessType"
+                autocomplete="off"
+                placeholder="e.g. dentists, HVAC contractors, coffee shops"
+                required
+              />
+            </label>
+            <label class="field">
+              <span class="label">State</span>
+              <select id="state-select" name="state" required>
+                <option value="">Loading states…</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="label">City</span>
+              <select id="city-select" name="city" required disabled>
+                <option value="">Select a state first</option>
+              </select>
+              <span class="hint" id="city-hint"></span>
+            </label>
+            <label class="field checkbox-field">
+              <input
+                type="checkbox"
+                name="enrichWebContacts"
+                value="1"
+                id="enrich-web"
+              />
+              <span class="checkbox-copy">
+                <span class="checkbox-title">Enrich from web</span>
+                <span class="checkbox-desc">
+                  Search via Serper and scrape pages with Firecrawl for public emails and
+                  extra phone numbers (uses API credits; slower). You must comply with site
+                  terms and applicable laws when contacting businesses.
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+              <span class="btn-label">Download Excel</span>
+              <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="status-panel" class="card status-card hidden" aria-live="polite">
+        <div class="status-inner">
+          <div class="spinner" id="spinner" aria-hidden="true"></div>
+          <p class="status-message" id="status-message"></p>
+        </div>
+      </section>
+
+      <footer class="fine-print">
+        Uses Google Places API (New). Optional web enrichment uses Serper and Firecrawl;
+        keys stay in server .env only. Third-party site terms apply to scraped content.
+      </footer>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
